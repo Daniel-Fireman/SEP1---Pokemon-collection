@@ -1,5 +1,20 @@
 package persistence;
 
-public class DataContainer
+import domain.Card;
+
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
+
+public class DataContainer implements Serializable
 {
+  List<Card> cards = new ArrayList<>();
+
+  public DataContainer() {}
+
+  public void addCard(Card card) {cards.add(card);};
+
+  public List<Card> getCards() {return cards;};
+
+  public void deleteCard(Card card) {cards.remove(card);};
 }
