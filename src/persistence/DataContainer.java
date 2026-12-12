@@ -12,9 +12,9 @@ public class DataContainer implements Serializable
 
   public DataContainer() {}
 
-  public void addCard(Card card) {cards.add(card);};
+  public void addCard(Card card) {cards.add(card);}
 
-  public List<Card> getCards() {return cards;};
+  public List<Card> getCards() {return cards;}
 
-  public void deleteCard(Card card) {cards.remove(card);};
+  public void deleteCard(Card card) {cards.remove(card);}
 }
