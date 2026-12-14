@@ -7,9 +7,6 @@ import javafx.stage.Stage;
 import persistence.FileDataManager;
 import presentation.CollectionController;
 
-import java.util.Arrays;
-import java.util.List;
-
 public class RunApp extends Application
 {
   @Override
@@ -38,7 +35,7 @@ public class RunApp extends Application
 
     CollectionController controller = loader.getController();
     controller.setDataManager(dataManager);
-    controller.addCards(dataManager.getAllCards());
+    controller.updateData();
 
     Scene scene = new Scene(root);
     primaryStage.setScene(scene);

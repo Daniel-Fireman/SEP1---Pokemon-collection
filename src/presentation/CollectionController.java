@@ -22,9 +22,9 @@ public class CollectionController {
     @FXML private Label duplicateCount;
     @FXML private Label seriesCount;
     @FXML private Label totalCount;
+    @FXML private Label uniqueCount;
 
     @FXML private Label detailName;
-    @FXML private Label detailQuantity;
     @FXML private Label detailNumber;
     @FXML private Label detailSeries;
     @FXML private Label detailType;
@@ -40,22 +40,10 @@ public class CollectionController {
         this.dataManager = dataManager;
     }
 
-    public void addCards(List<Card> cards) throws IOException
+    public void updateData() throws IOException
     {
-        cardGrid.getChildren().clear();
-
-        for (Card card : cards)
-        {
-            FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("CardItem.fxml"));
-            VBox cardBox = loader.load();
-
-            CardItemController itemController = loader.getController();
-            itemController.setCard(card);
-            itemController.setOnSelect(this::selectCard);
-
-            cardGrid.getChildren().add(cardBox);
-        }
+        updateCards();
+        updateStats();
     }
 
     public void selectCard(Card card) {
@@ -88,7 +76,7 @@ public class CollectionController {
             dialogController.setOnSave(card -> {
                 dataManager.addCard(card);
                 try {
-                    addCards(dataManager.getAllCards());
+                    updateData();
                 } catch (IOException e) {
                     throw new RuntimeException("Could not refresh the card list", e);
                 }
@@ -108,10 +96,49 @@ public class CollectionController {
     public void onDeleteCard(ActionEvent actionEvent) {
         dataManager.deleteCard(selectedCard.getCardId());
         try {
-            addCards(dataManager.getAllCards());
+            updateData();
             selectCard(null);
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    public void updateCards () throws IOException
+    {
+        List<Card> cards = dataManager.getAllCards();
+        cardGrid.getChildren().clear();
+
+        for (Card card : cards)
+        {
+            FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("CardItem.fxml"));
+            VBox cardBox = loader.load();
+
+            CardItemController itemController = loader.getController();
+            itemController.setCard(card);
+            itemController.setOnSelect(this::selectCard);
+
+            cardGrid.getChildren().add(cardBox);
+        }
+    }
+
+    public void updateStats()
+    {
+        List<Card> cards = dataManager.getAllCards();
+        int total = cards.size();
+        int unique = (int) cards.stream()
+            .map(Card::getName)
+            .distinct()
+            .count();
+        int duplicates = cards.size() - unique;
+        int series = (int) cards.stream()
+            .map(Card::getSeries)
+            .distinct()
+            .count();
+
+        totalCount.setText(String.valueOf(total));
+        duplicateCount.setText(String.valueOf(duplicates));
+        uniqueCount.setText(String.valueOf(unique));
+        seriesCount.setText(String.valueOf(series));
     }
 }
