@@ -1,6 +1,8 @@
 package domain;
 
-public class Card
+import java.io.Serializable;
+
+public class Card implements Serializable
 {
   private int cardId;
   private String name;

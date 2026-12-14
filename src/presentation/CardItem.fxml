@@ -10,13 +10,13 @@
 <VBox xmlns="http://javafx.com/javafx/17.0.12"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="presentation.CardItemController"
-      spacing="10" prefWidth="175" prefHeight="260" onMouseClicked="#selectCard" style="-fx-border-color: #777; -fx-border-width: ½; -fx-border-radius: 6;">
+       prefWidth="175" spacing="25" prefHeight="260" onMouseClicked="#selectCard" style="-fx-border-color: #777; -fx-border-width: 3; -fx-border-radius: 6;">
     <padding>
         <Insets bottom="25" left="25" right="25" top="25" />
     </padding>
-    <Label fx:id="nameLabel" />
-    <Label fx:id="numberLabel" />
-    <Label fx:id="seriesLabel" />
-    <Label fx:id="typeLabel" />
-    <Label fx:id="rarityLabel" />
+    <Label fx:id="nameLabel" style="-fx-font-size: 25px;"/>
+    <Label fx:id="numberLabel" style="-fx-font-size: 12px;"/>
+    <Label fx:id="seriesLabel" style="-fx-font-size: 12px;"/>
+    <Label fx:id="typeLabel" style="-fx-font-size: 12px;"/>
+    <Label fx:id="rarityLabel" style="-fx-font-size: 12px;"/>
 </VBox>

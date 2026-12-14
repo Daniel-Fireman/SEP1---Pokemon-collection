@@ -2,12 +2,14 @@ package persistence;
 
 import domain.Card;
 
+import javax.xml.crypto.Data;
 import java.io.*;
 import java.util.List;
 
 public class FileDataManager implements DataManager
 {
-  private void saveData(DataContainer data){
+  private void saveData(DataContainer data)
+  {
     try (ObjectOutputStream outputStream = new ObjectOutputStream(
         new FileOutputStream("data.bin")))
     {
@@ -19,7 +21,8 @@ public class FileDataManager implements DataManager
     }
   }
 
-  private DataContainer readData(){
+  private DataContainer readData()
+  {
     try (ObjectInputStream inputStream = new ObjectInputStream(
         new FileInputStream("data.bin")))
     {
@@ -39,12 +42,20 @@ public class FileDataManager implements DataManager
   @Override public void addCard(Card card)
   {
     int highestId = 0;
-    DataContainer returnObject = readData();
-    for (Card c : this.getAllCards())
+    DataContainer returnObject;
+    if (readData() == null)
     {
-      if (c.getCardId() > highestId)
+      returnObject = new DataContainer();
+    }
+    else
+    {
+      returnObject = readData();
+      for (Card c : this.getAllCards())
       {
-        highestId = c.getCardId();
+        if (c.getCardId() > highestId)
+        {
+          highestId = c.getCardId();
+        }
       }
     }
     card.setCardId(highestId + 1);
@@ -62,6 +73,22 @@ public class FileDataManager implements DataManager
       }
     }
     throw new IllegalArgumentException("Card with id " + id + " not found");
+  }
+
+  @Override public void deleteCard(int id)
+  {
+    DataContainer returnObject = readData();
+
+    for (Card c : returnObject.getCards())
+    {
+      if (c.getCardId() == id)
+      {
+        returnObject.deleteCard(c);
+        saveData(returnObject);
+        return;
+      }
+    }
+    throw new IllegalArgumentException("Card with given ID was not found");
   }
 
   @Override public List<Card> getAllCards()

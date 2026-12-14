@@ -4,6 +4,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import persistence.FileDataManager;
 import presentation.CollectionController;
 
 import java.util.Arrays;
@@ -14,14 +15,21 @@ public class RunApp extends Application
   @Override
   public void start(Stage primaryStage) throws Exception
   {
-    Card sampleCard = new Card("Pikachu", "001", "Base Set", "Electric", "Common");
+    FileDataManager dataManager = new FileDataManager();
+
+
+    /*Card sampleCard = new Card("Pikachu", "001", "Base Set", "Electric", "Common");
     Card sampleCard2 = new Card("Charizard", "002", "Base Set", "Fire", "Rare");
     Card sampleCard3 = new Card("Bulbasaur", "003", "Base Set", "Grass", "Common");
     Card sampleCard4 = new Card("Squirtle", "004", "Base Set", "Water", "Common");
     Card sampleCard5 = new Card("Jigglypuff", "005", "Base Set", "Normal", "Common");
 
+    dataManager.addCard(sampleCard);
+    dataManager.addCard(sampleCard2);
+    dataManager.addCard(sampleCard3);
+    dataManager.addCard(sampleCard4);
+    dataManager.addCard(sampleCard5);*/
 
-    List<Card> sampleCards = Arrays.asList(sampleCard, sampleCard2, sampleCard3, sampleCard4, sampleCard5);
 
     FXMLLoader loader = new FXMLLoader(
         getClass().getResource("presentation/CollectionView.fxml")
@@ -29,7 +37,8 @@ public class RunApp extends Application
     Parent root = loader.load();
 
     CollectionController controller = loader.getController();
-    controller.addCards(sampleCards);
+    controller.setDataManager(dataManager);
+    controller.addCards(dataManager.getAllCards());
 
     Scene scene = new Scene(root);
     primaryStage.setScene(scene);
