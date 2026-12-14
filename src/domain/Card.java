@@ -1,7 +1,23 @@
 package domain;
 
-public class Card
+import java.io.Serializable;
+import java.util.List;
+
+public class Card implements Serializable
 {
+  public static final List<String> RARITIES = List.of(
+      "Common",
+      "Uncommon",
+      "Rare",
+      "Double Rare",
+      "Ultra Rare",
+      "Illustration Rare",
+      "Special Illustration Rare",
+      "Hyper Rare",
+      "Shiny Rare",
+      "Shiny Ultra Rare",
+      "Mega Hyper Rare");
+
   private int cardId;
   private String name;
   private String number;
@@ -20,4 +36,29 @@ public class Card
 
   public int getCardId() {return cardId;}
   public void setCardId(int cardId) {this.cardId = cardId;}
+
+  public String getName()
+  {
+    return name;
+  }
+
+  public String getNumber()
+  {
+    return number;
+  }
+
+  public String getSeries()
+  {
+    return series;
+  }
+
+  public String getType()
+  {
+    return type;
+  }
+
+  public String getRarity()
+  {
+    return rarity;
+  }
 }
