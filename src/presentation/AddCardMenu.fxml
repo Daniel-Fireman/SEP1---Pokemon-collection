@@ -19,7 +19,7 @@
             <TextField fx:id="numberInputField" promptText="Number" />
             <TextField fx:id="seriesInputField" promptText="Series" />
             <TextField fx:id="typeInputField" promptText="Type" />
-            <TextField fx:id="rarityInputField" promptText="Rarity" />
+            <ComboBox fx:id="rarityInputField" promptText="Rarity" />
          </children>
       </VBox>
    </children>

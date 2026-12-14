@@ -41,7 +41,7 @@
                         <padding>
                             <Insets bottom="12" left="15" right="15" top="12" />
                         </padding>
-                        <ComboBox fx:id="sortBox" prefWidth="150" promptText="Sorter efter" />
+                        <ComboBox fx:id="sortBox" onAction="#sortUpdate" prefWidth="150" promptText="Sort by" />
                     </HBox>
                 </HBox>
                 <VBox style="-fx-border-color: #777; -fx-border-width: 3; -fx-border-radius: 6;" VBox.vgrow="ALWAYS">

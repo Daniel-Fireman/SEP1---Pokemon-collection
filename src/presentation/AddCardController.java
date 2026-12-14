@@ -2,6 +2,8 @@ package presentation;
 
 import domain.Card;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ComboBox;
 import javafx.stage.Stage;
 
 import javafx.scene.control.TextField;
@@ -12,9 +14,14 @@ public class AddCardController {
   @FXML private TextField numberInputField;
   @FXML private TextField seriesInputField;
   @FXML private TextField typeInputField;
-  @FXML private TextField rarityInputField;
+  @FXML private ComboBox<String> rarityInputField;
 
   private Consumer<Card> onSave;
+
+  @FXML
+  private void initialize() {
+    rarityInputField.getItems().setAll(Card.RARITIES);
+  }
 
   public void setOnSave(Consumer<Card> onSave) {
     this.onSave = onSave;
@@ -22,15 +29,45 @@ public class AddCardController {
 
   @FXML
   private void onConfirm() {
+    String number = numberInputField.getText().trim();
+    if (!isValidCardNumber(number)) {
+      Alert alert = new Alert(Alert.AlertType.ERROR);
+      alert.setTitle("Invalid card number");
+      alert.setHeaderText("Enter a whole number");
+      alert.setContentText("Card number must contain digits only and fit within the supported integer range.");
+      alert.showAndWait();
+      return;
+    }
+    if (rarityInputField.getValue() == null) {
+      Alert alert = new Alert(Alert.AlertType.ERROR);
+      alert.setTitle("Missing rarity");
+      alert.setHeaderText("Select a rarity");
+      alert.setContentText("Choose a rarity from the list.");
+      alert.showAndWait();
+      return;
+    }
+
     Card card = new Card(
         nameInputField.getText().trim(),
-        numberInputField.getText().trim(),
+        number,
         seriesInputField.getText().trim(),
         typeInputField.getText().trim(),
-        rarityInputField.getText().trim()
+        rarityInputField.getValue()
     );
     onSave.accept(card);
     closeWindow();
+  }
+
+  private boolean isValidCardNumber(String number) {
+    if (!number.matches("[0-9]+")) {
+      return false;
+    }
+    try {
+      Integer.parseInt(number);
+      return true;
+    } catch (NumberFormatException e) {
+      return false;
+    }
   }
 
   @FXML
