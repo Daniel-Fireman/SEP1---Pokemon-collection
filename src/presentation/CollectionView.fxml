@@ -16,7 +16,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CollectionController">
+<BorderPane xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CollectionController">
     <top>
         <VBox>
             <HBox alignment="CENTER_LEFT" spacing="10">
@@ -71,8 +71,8 @@
             <VBox minWidth="340" prefWidth="340" spacing="15">
                 <GridPane>
                     <columnConstraints>
-                        <ColumnConstraints percentWidth="50" />
-                        <ColumnConstraints percentWidth="50" />
+                        <ColumnConstraints percentWidth="50.0" />
+                        <ColumnConstraints percentWidth="50.0" />
                     </columnConstraints>
 
                     <VBox alignment="CENTER" prefHeight="75" style="-fx-border-color: #777; -fx-border-width: 3; -fx-border-radius: 6;" GridPane.columnIndex="0" GridPane.rowIndex="0">
@@ -83,10 +83,16 @@
                         <Label fx:id="seriesCount" text="0" />
                         <Label text="Serier" />
                     </VBox>
-                    <VBox alignment="CENTER" prefHeight="75" style="-fx-border-color: #777; -fx-border-width: 3; -fx-border-radius: 6;" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="1">
+                    <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="75" prefWidth="170.0" style="-fx-border-color: #777; -fx-border-width: 3; -fx-border-radius: 6;" GridPane.columnSpan="2" GridPane.rowIndex="1">
                         <Label fx:id="totalCount" text="0" />
                         <Label text="Kort" />
                     </VBox>
+               <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="75" prefWidth="170.0" style="-fx-border-color: #777; -fx-border-width: 3; -fx-border-radius: 6;" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                  <children>
+                     <Label fx:id="uniqueCount" text="0" />
+                     <Label text="Unikke" />
+                  </children>
+               </VBox>
                     <rowConstraints>
                         <RowConstraints />
                         <RowConstraints />
