@@ -20,4 +20,29 @@ public class Card
 
   public int getCardId() {return cardId;}
   public void setCardId(int cardId) {this.cardId = cardId;}
+
+  public String getName()
+  {
+    return name;
+  }
+
+  public String getNumber()
+  {
+    return number;
+  }
+
+  public String getSeries()
+  {
+    return series;
+  }
+
+  public String getType()
+  {
+    return type;
+  }
+
+  public String getRarity()
+  {
+    return rarity;
+  }
 }
