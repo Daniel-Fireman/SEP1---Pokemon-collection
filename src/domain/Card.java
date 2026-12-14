@@ -4,7 +4,6 @@ public class Card
 {
   private int cardId;
   private String name;
-  private int quantity;
   private String number;
   private String series;
   private String type;
