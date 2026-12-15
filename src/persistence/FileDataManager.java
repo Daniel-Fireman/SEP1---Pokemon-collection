@@ -2,65 +2,92 @@ package persistence;
 
 import domain.Card;
 
-import javax.xml.crypto.Data;
 import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 
 public class FileDataManager implements DataManager
 {
+  private final Path dataFile;
+
+  public FileDataManager()
+  {
+    this(Path.of("data.bin"));
+  }
+
+  public FileDataManager(Path dataFile)
+  {
+    if (dataFile == null)
+    {
+      throw new IllegalArgumentException("Data file cannot be null");
+    }
+    this.dataFile = dataFile;
+  }
+
   private void saveData(DataContainer data)
   {
-    try (ObjectOutputStream outputStream = new ObjectOutputStream(
-        new FileOutputStream("data.bin")))
+    try
     {
-      outputStream.writeObject(data);
+      Path parent = dataFile.toAbsolutePath().getParent();
+      if (parent != null)
+      {
+        Files.createDirectories(parent);
+      }
+      try (ObjectOutputStream outputStream = new ObjectOutputStream(
+          Files.newOutputStream(dataFile)))
+      {
+        outputStream.writeObject(data);
+      }
     }
     catch (IOException e)
     {
-      System.out.println("Error: " + e.getMessage());
+      throw new IllegalStateException("Could not save card data", e);
     }
   }
 
   private DataContainer readData()
   {
+    if (!Files.exists(dataFile))
+    {
+      return new DataContainer();
+    }
+
     try (ObjectInputStream inputStream = new ObjectInputStream(
-        new FileInputStream("data.bin")))
+        Files.newInputStream(dataFile)))
     {
       return (DataContainer) inputStream.readObject();
     }
     catch (IOException e)
     {
-      System.out.println("Error: " + e.getMessage());
+      throw new IllegalStateException("Could not read card data", e);
     }
     catch (ClassNotFoundException e)
     {
       throw new RuntimeException(e);
     }
-    return null;
   }
 
   @Override public void addCard(Card card)
   {
-    int highestId = 0;
-    DataContainer returnObject;
-    if (readData() == null)
+    if (card == null)
     {
-      returnObject = new DataContainer();
+      throw new IllegalArgumentException("Card cannot be null");
     }
-    else
+
+    DataContainer data = readData();
+    int highestId = 0;
+    List<Card> cards = data.getCards();
+    for (Card existingCard : cards)
     {
-      returnObject = readData();
-      for (Card c : this.getAllCards())
+      if (existingCard.getCardId() > highestId)
       {
-        if (c.getCardId() > highestId)
-        {
-          highestId = c.getCardId();
-        }
+        highestId = existingCard.getCardId();
       }
     }
     card.setCardId(highestId + 1);
-    returnObject.addCard(card);
-    saveData(returnObject);
+    data.addCard(card);
+    saveData(data);
   }
 
   @Override public Card getCard(int id)

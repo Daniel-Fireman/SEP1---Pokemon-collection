@@ -1,22 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="presentation.CollectionController">
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="presentation.CollectionController">
     <top>
-        <VBox>
-            <HBox alignment="CENTER_LEFT" spacing="10">
-                <padding>
-                    <Insets bottom="15" left="20" right="20" top="15" />
-                </padding>
-                <Label style="-fx-font-size: 36px;" text="Kortsamling" />
-                <Region HBox.hgrow="ALWAYS" />
-                <Button fx:id="addCardButton" onAction="#onAddCard" text="Tilføj kort til samling" />
-            </HBox>
-            <Separator />
-        </VBox>
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <padding>
+                <Insets bottom="15" left="20" right="20" top="15" />
+            </padding>
+            <Label style="-fx-font-size: 36px;" text="Pokemon Collection" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button onAction="#onAddCard" text="Add card" />
+        </HBox>
     </top>
 
     <center>
@@ -24,137 +23,59 @@
             <padding>
                 <Insets bottom="20" left="20" right="20" top="15" />
             </padding>
+
             <VBox spacing="15" HBox.hgrow="ALWAYS">
-                <Label style="-fx-font-size: 32px;" text="Filter" />
-
-                <HBox spacing="25">
-                    <HBox alignment="CENTER" spacing="25" style="-fx-border-color: #777; -fx-border-width: 3; -fx-border-radius: 6;" HBox.hgrow="ALWAYS">
-                        <padding>
-                            <Insets bottom="12" left="15" right="15" top="12" />
-                        </padding>
-                        <TextField fx:id="nameFilter" promptText="Navn" HBox.hgrow="ALWAYS" />
-                        <TextField fx:id="seriesFilter" promptText="Serie" HBox.hgrow="ALWAYS" />
-                        <TextField fx:id="typeFilter" promptText="Type" HBox.hgrow="ALWAYS" />
-                        <TextField fx:id="rarityFilter" promptText="Sjældenhed" HBox.hgrow="ALWAYS" />
-                    </HBox>
-                    <HBox alignment="CENTER" style="-fx-border-color: #777; -fx-border-width: 3; -fx-border-radius: 6;">
-                        <padding>
-                            <Insets bottom="12" left="15" right="15" top="12" />
-                        </padding>
-                        <ComboBox fx:id="sortBox" onAction="#sortUpdate" prefWidth="150" promptText="Sort by" />
-                    </HBox>
+                <Label style="-fx-font-size: 32px;" text="Cards" />
+                <HBox spacing="15">
+                    <TextField fx:id="nameFilter" onKeyReleased="#sortUpdate" promptText="Name" HBox.hgrow="ALWAYS" />
+                    <TextField fx:id="seriesFilter" onKeyReleased="#sortUpdate" promptText="Series" HBox.hgrow="ALWAYS" />
+                    <TextField fx:id="typeFilter" onKeyReleased="#sortUpdate" promptText="Type" HBox.hgrow="ALWAYS" />
+                    <TextField fx:id="rarityFilter" onKeyReleased="#sortUpdate" promptText="Rarity" HBox.hgrow="ALWAYS" />
+                    <Button onAction="#clearFilters" text="Clear" />
+                    <ComboBox fx:id="sortBox" onAction="#sortUpdate" prefWidth="120" />
                 </HBox>
-                <VBox style="-fx-border-color: #777; -fx-border-width: 3; -fx-border-radius: 6;" VBox.vgrow="ALWAYS">
-                    <ScrollPane fx:id="cardScroll" fitToWidth="true" hbarPolicy="NEVER" style="-fx-background-color: transparent;" VBox.vgrow="ALWAYS">
-                        <content>
-                            <FlowPane fx:id="cardGrid" hgap="40.0" prefHeight="300.0" prefWidth="910.0" vgap="30.0">
-                                <padding>
-                                    <Insets bottom="20.0" left="40.0" right="20.0" top="20.0" />
-                                </padding>
-                        <children>
-                            <VBox fillWidth="false" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="260.0" prefWidth="175.0" spacing="10" style="-fx-border-color: #777; -fx-border-width: 3; -fx-border-radius: 6;" VBox.vgrow="ALWAYS">
-                                <padding>
-                                    <Insets bottom="25" left="25" right="25" top="25" />
-                                </padding>
-                                <Label fx:id="detailName" style="-fx-font-size: 32px;" text="Navn" />
-                                <Label fx:id="detailQuantity" style="-fx-font-size: 15px;" text="Antal:" />
-                                <Label fx:id="detailNumber" style="-fx-font-size: 15px;" text="Nummer:" />
-                                <Label fx:id="detailSeries" style="-fx-font-size: 15px;" text="Serie:" />
-                                <Label fx:id="detailType" style="-fx-font-size: 15px;" text="Type:" />
-                                <Label fx:id="detailRarity" style="-fx-font-size: 15px;" text="Sjældenhed:" />
-                                <Region VBox.vgrow="ALWAYS" />
-                            </VBox>
-                           <VBox fillWidth="false" layoutX="60.0" layoutY="30.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="260.0" prefWidth="175.0" spacing="10" style="-fx-border-color: #777; -fx-border-width: 3; -fx-border-radius: 6;">
-                              <padding>
-                                 <Insets bottom="25" left="25" right="25" top="25" />
-                              </padding>
-                              <children>
-                                 <Label fx:id="detailName1" style="-fx-font-size: 32px;" text="Navn" />
-                                 <Label fx:id="detailQuantity1" style="-fx-font-size: 15px;" text="Antal:" />
-                                 <Label fx:id="detailNumber1" style="-fx-font-size: 15px;" text="Nummer:" />
-                                 <Label fx:id="detailSeries1" style="-fx-font-size: 15px;" text="Serie:" />
-                                 <Label fx:id="detailType1" style="-fx-font-size: 15px;" text="Type:" />
-                                 <Label fx:id="detailRarity1" style="-fx-font-size: 15px;" text="Sjældenhed:" />
-                                 <Region VBox.vgrow="ALWAYS" />
-                              </children>
-                           </VBox>
-                           <VBox fillWidth="false" layoutX="275.0" layoutY="30.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="260.0" prefWidth="175.0" spacing="10" style="-fx-border-color: #777; -fx-border-width: 3; -fx-border-radius: 6;">
-                              <padding>
-                                 <Insets bottom="25" left="25" right="25" top="25" />
-                              </padding>
-                              <children>
-                                 <Label fx:id="detailName11" style="-fx-font-size: 32px;" text="Navn" />
-                                 <Label fx:id="detailQuantity11" style="-fx-font-size: 15px;" text="Antal:" />
-                                 <Label fx:id="detailNumber11" style="-fx-font-size: 15px;" text="Nummer:" />
-                                 <Label fx:id="detailSeries11" style="-fx-font-size: 15px;" text="Serie:" />
-                                 <Label fx:id="detailType11" style="-fx-font-size: 15px;" text="Type:" />
-                                 <Label fx:id="detailRarity11" style="-fx-font-size: 15px;" text="Sjældenhed:" />
-                                 <Region VBox.vgrow="ALWAYS" />
-                              </children>
-                           </VBox>
-                           <VBox fillWidth="false" layoutX="490.0" layoutY="30.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="260.0" prefWidth="175.0" spacing="10" style="-fx-border-color: #777; -fx-border-width: 3; -fx-border-radius: 6;">
-                              <padding>
-                                 <Insets bottom="25" left="25" right="25" top="25" />
-                              </padding>
-                              <children>
-                                 <Label fx:id="detailName111" style="-fx-font-size: 32px;" text="Navn" />
-                                 <Label fx:id="detailQuantity111" style="-fx-font-size: 15px;" text="Antal:" />
-                                 <Label fx:id="detailNumber111" style="-fx-font-size: 15px;" text="Nummer:" />
-                                 <Label fx:id="detailSeries111" style="-fx-font-size: 15px;" text="Serie:" />
-                                 <Label fx:id="detailType111" style="-fx-font-size: 15px;" text="Type:" />
-                                 <Label fx:id="detailRarity111" style="-fx-font-size: 15px;" text="Sjældenhed:" />
-                                 <Region VBox.vgrow="ALWAYS" />
-                              </children>
-                           </VBox>
-                        </children>
-                            </FlowPane>
-                        </content>
-                    </ScrollPane>
-                </VBox>
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+                    <content>
+                        <FlowPane fx:id="cardGrid" hgap="20" vgap="20">
+                            <padding>
+                                <Insets bottom="20" left="20" right="20" top="20" />
+                            </padding>
+                        </FlowPane>
+                    </content>
+                </ScrollPane>
             </VBox>
-            <VBox minWidth="340" prefWidth="340" spacing="15">
-                <GridPane>
-                    <columnConstraints>
-                        <ColumnConstraints percentWidth="50.0" />
-                        <ColumnConstraints percentWidth="50.0" />
-                    </columnConstraints>
 
-                    <VBox alignment="CENTER" prefHeight="75" style="-fx-border-color: #777; -fx-border-width: 3; -fx-border-radius: 6;" GridPane.columnIndex="0" GridPane.rowIndex="0">
-                        <Label fx:id="duplicateCount" text="0" />
-                        <Label text="Dubletter" />
-                    </VBox>
-                    <VBox alignment="CENTER" prefHeight="75" style="-fx-border-color: #777; -fx-border-width: 3; -fx-border-radius: 6;" GridPane.columnIndex="1" GridPane.rowIndex="0">
-                        <Label fx:id="seriesCount" text="0" />
-                        <Label text="Serier" />
-                    </VBox>
-                    <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="75" prefWidth="170.0" style="-fx-border-color: #777; -fx-border-width: 3; -fx-border-radius: 6;" GridPane.columnSpan="2" GridPane.rowIndex="1">
+            <VBox minWidth="300" prefWidth="300" spacing="15">
+                <GridPane hgap="5" vgap="5">
+                    <VBox alignment="CENTER" prefHeight="75" style="-fx-border-color: #777;" GridPane.columnIndex="0">
                         <Label fx:id="totalCount" text="0" />
-                        <Label text="Kort" />
+                        <Label text="Cards" />
                     </VBox>
-               <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="75" prefWidth="170.0" style="-fx-border-color: #777; -fx-border-width: 3; -fx-border-radius: 6;" GridPane.columnIndex="1" GridPane.rowIndex="1">
-                  <children>
-                     <Label fx:id="uniqueCount" text="0" />
-                     <Label text="Unikke" />
-                  </children>
-               </VBox>
-                    <rowConstraints>
-                        <RowConstraints />
-                        <RowConstraints />
-                    </rowConstraints>
+                    <VBox alignment="CENTER" prefHeight="75" style="-fx-border-color: #777;" GridPane.columnIndex="1">
+                        <Label fx:id="uniqueCount" text="0" />
+                        <Label text="Unique names" />
+                    </VBox>
+                    <VBox alignment="CENTER" prefHeight="75" style="-fx-border-color: #777;" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <Label fx:id="duplicateCount" text="0" />
+                        <Label text="Duplicates" />
+                    </VBox>
+                    <VBox alignment="CENTER" prefHeight="75" style="-fx-border-color: #777;" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <Label fx:id="seriesCount" text="0" />
+                        <Label text="Series" />
+                    </VBox>
                 </GridPane>
 
-                <VBox spacing="25" style="-fx-border-color: #777; -fx-border-width: 3; -fx-border-radius: 6;" VBox.vgrow="ALWAYS">
+                <VBox spacing="15" style="-fx-border-color: #777;" VBox.vgrow="ALWAYS">
                     <padding>
-                        <Insets bottom="25" left="25" right="25" top="25" />
+                        <Insets bottom="20" left="20" right="20" top="20" />
                     </padding>
-                    <Label fx:id="detailName" style="-fx-font-size: 32px;" text="Vælg et kort" />
-                    <Label fx:id="detailQuantity" style="-fx-font-size: 15px;" text="Antal:" />
-                    <Label fx:id="detailNumber" style="-fx-font-size: 15px;" text="Nummer:" />
-                    <Label fx:id="detailSeries" style="-fx-font-size: 15px;" text="Serie:" />
-                    <Label fx:id="detailType" style="-fx-font-size: 15px;" text="Type:" />
-                    <Label fx:id="detailRarity" style="-fx-font-size: 15px;" text="Sjældenhed:" />
+                    <Label fx:id="detailName" style="-fx-font-size: 28px;" text="Select a card" />
+                    <Label fx:id="detailNumber" text="Number: " />
+                    <Label fx:id="detailSeries" text="Series: " />
+                    <Label fx:id="detailType" text="Type: " />
+                    <Label fx:id="detailRarity" text="Rarity: " />
                     <Region VBox.vgrow="ALWAYS" />
-                    <Button fx:id="deleteCardButton" maxWidth="Infinity" onAction="#onDeleteCard" text="Slet kort fra samling" />
+                    <Button maxWidth="Infinity" onAction="#onDeleteCard" text="Delete selected card" />
                 </VBox>
             </VBox>
         </HBox>

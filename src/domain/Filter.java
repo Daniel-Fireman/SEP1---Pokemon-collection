@@ -36,7 +36,8 @@ public class Filter
   private boolean matchesValue(String filterValue, String cardValue)
   {
     return filterValue.isEmpty()
-        || (cardValue != null && cardValue.equalsIgnoreCase(filterValue));
+        || (cardValue != null
+            && cardValue.toLowerCase().contains(filterValue.toLowerCase()));
   }
 
   private String normalize(String value)
