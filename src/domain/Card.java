@@ -1,6 +1,10 @@
 package domain;
 
 import java.io.Serializable;
+
+public class Card implements Serializable
+{
+  private static final long serialVersionUID = 1L;
 import java.util.List;
 
 public class Card implements Serializable
@@ -37,28 +41,9 @@ public class Card implements Serializable
   public int getCardId() {return cardId;}
   public void setCardId(int cardId) {this.cardId = cardId;}
 
-  public String getName()
-  {
-    return name;
-  }
-
-  public String getNumber()
-  {
-    return number;
-  }
-
-  public String getSeries()
-  {
-    return series;
-  }
-
-  public String getType()
-  {
-    return type;
-  }
-
-  public String getRarity()
-  {
-    return rarity;
-  }
+  public String getName() {return name;}
+  public String getNumber() {return number;}
+  public String getSeries() {return series;}
+  public String getType() {return type;}
+  public String getRarity() {return rarity;}
 }
