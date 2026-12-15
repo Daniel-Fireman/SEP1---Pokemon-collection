@@ -5,6 +5,22 @@ import java.io.Serializable;
 public class Card implements Serializable
 {
   private static final long serialVersionUID = 1L;
+import java.util.List;
+
+public class Card implements Serializable
+{
+  public static final List<String> RARITIES = List.of(
+      "Common",
+      "Uncommon",
+      "Rare",
+      "Double Rare",
+      "Ultra Rare",
+      "Illustration Rare",
+      "Special Illustration Rare",
+      "Hyper Rare",
+      "Shiny Rare",
+      "Shiny Ultra Rare",
+      "Mega Hyper Rare");
 
   private int cardId;
   private String name;
