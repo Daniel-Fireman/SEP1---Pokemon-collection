@@ -1,4 +1,3 @@
-import domain.Card;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -12,22 +11,10 @@ public class RunApp extends Application
   @Override
   public void start(Stage primaryStage) throws Exception
   {
+    // Cards are saved in data.bin in the folder where the program is started.
     FileDataManager dataManager = new FileDataManager();
 
-
-    /*Card sampleCard = new Card("Pikachu", "001", "Base Set", "Electric", "Common");
-    Card sampleCard2 = new Card("Charizard", "002", "Base Set", "Fire", "Rare");
-    Card sampleCard3 = new Card("Bulbasaur", "003", "Base Set", "Grass", "Common");
-    Card sampleCard4 = new Card("Squirtle", "004", "Base Set", "Water", "Common");
-    Card sampleCard5 = new Card("Jigglypuff", "005", "Base Set", "Normal", "Common");
-
-    dataManager.addCard(sampleCard);
-    dataManager.addCard(sampleCard2);
-    dataManager.addCard(sampleCard3);
-    dataManager.addCard(sampleCard4);
-    dataManager.addCard(sampleCard5);*/
-
-
+    // FXML describes the screen. The controller connects the screen to the data manager.
     FXMLLoader loader = new FXMLLoader(
         getClass().getResource("presentation/CollectionView.fxml")
     );

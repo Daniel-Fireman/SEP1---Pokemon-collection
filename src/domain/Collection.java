@@ -25,6 +25,17 @@ public class Collection
     {
       throw new IllegalArgumentException("Card cannot be null");
     }
+    if (card.getCardId() > 0)
+    {
+      for (Card existingCard : cards)
+      {
+        if (existingCard.getCardId() == card.getCardId())
+        {
+          throw new IllegalArgumentException("A card with this ID already exists");
+        }
+      }
+    }
+
     cards.add(card);
   }
 

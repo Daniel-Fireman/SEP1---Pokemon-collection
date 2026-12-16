@@ -8,27 +8,25 @@ public class Card implements Serializable
   private static final long serialVersionUID = 1L;
 
   public static final List<String> RARITIES = List.of(
-      "Common",
-      "Uncommon",
-      "Rare",
-      "Double Rare",
-      "Ultra Rare",
-      "Illustration Rare",
-      "Special Illustration Rare",
-      "Hyper Rare",
-      "Shiny Rare",
-      "Shiny Ultra Rare",
-      "Mega Hyper Rare");
+      "Common", "Uncommon", "Rare", "Double Rare", "Ultra Rare",
+      "Illustration Rare", "Special Illustration Rare", "Hyper Rare",
+      "Shiny Rare", "Shiny Ultra Rare", "Mega Hyper Rare");
 
   private int cardId;
-  private String name;
-  private String number;
-  private String series;
-  private String type;
-  private String rarity;
+  private final String name;
+  private final String number;
+  private final String series;
+  private final String type;
+  private final String rarity;
 
   public Card(String name, String number, String series, String type, String rarity)
   {
+    this(0, name, number, series, type, rarity);
+  }
+
+  public Card(int cardId, String name, String number, String series, String type, String rarity)
+  {
+    this.cardId = cardId;
     this.name = name;
     this.number = number;
     this.series = series;

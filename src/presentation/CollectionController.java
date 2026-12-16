@@ -1,13 +1,17 @@
 package presentation;
 
 import domain.Card;
+import domain.Collection;
+import domain.Filter;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
@@ -24,21 +28,23 @@ public class CollectionController
   @FXML private Label seriesCount;
   @FXML private Label totalCount;
   @FXML private Label uniqueCount;
-
+  @FXML private TextField nameFilter;
+  @FXML private TextField seriesFilter;
+  @FXML private TextField typeFilter;
+  @FXML private TextField rarityFilter;
   @FXML private Label detailName;
   @FXML private Label detailNumber;
   @FXML private Label detailSeries;
   @FXML private Label detailType;
   @FXML private Label detailRarity;
-
-  @FXML
-  private ComboBox<String> sortBox;
-
+  @FXML private ComboBox<String> sortBox;
   @FXML private FlowPane cardGrid;
 
   private Card selectedCard;
-
   private DataManager dataManager;
+
+  // The controller stores the current filter, but the domain class performs the filtering.
+  private final Filter filter = new Filter();
 
   public void setDataManager(DataManager dataManager)
   {
@@ -60,17 +66,17 @@ public class CollectionController
 
   public void selectCard(Card card)
   {
+    selectedCard = card;
     if (card == null)
     {
-      this.selectedCard = null;
-      detailName.setText("Vælg et kort");
+      detailName.setText("Select a card");
       detailNumber.setText("Number: ");
       detailSeries.setText("Series: ");
       detailType.setText("Type: ");
       detailRarity.setText("Rarity: ");
       return;
     }
-    this.selectedCard = card;
+
     detailName.setText(card.getName());
     detailNumber.setText("Number: " + card.getNumber());
     detailSeries.setText("Series: " + card.getSeries());
@@ -78,25 +84,19 @@ public class CollectionController
     detailRarity.setText("Rarity: " + card.getRarity());
   }
 
-  @FXML public void onAddCard(ActionEvent event)
+  @FXML
+  public void onAddCard(ActionEvent event)
   {
     try
     {
-      FXMLLoader loader = new FXMLLoader(
-          getClass().getResource("AddCardMenu.fxml"));
+      FXMLLoader loader = new FXMLLoader(getClass().getResource("AddCardMenu.fxml"));
       Parent root = loader.load();
 
       AddCardController dialogController = loader.getController();
-      dialogController.setOnSave(card -> {
+      dialogController.setOnSave(card ->
+      {
         dataManager.addCard(card);
-        try
-        {
-          updateData();
-        }
-        catch (IOException e)
-        {
-          throw new RuntimeException("Could not refresh the card list", e);
-        }
+        refreshCards();
       });
 
       Stage dialog = new Stage();
@@ -112,58 +112,62 @@ public class CollectionController
     }
   }
 
+  @FXML
   public void onDeleteCard(ActionEvent actionEvent)
   {
+    if (selectedCard == null)
+    {
+      return;
+    }
+
     dataManager.deleteCard(selectedCard.getCardId());
-    try
-    {
-      updateData();
-      selectCard(null);
-    }
-    catch (IOException e)
-    {
-      e.printStackTrace();
-    }
+    selectCard(null);
+    refreshCards();
   }
 
   public void updateCards() throws IOException
   {
-    List<Card> cards = null;
-    switch (sortBox.getValue())
+    filter.setName(nameFilter.getText());
+    filter.setSeries(seriesFilter.getText());
+    filter.setType(typeFilter.getText());
+    filter.setRarity(rarityFilter.getText());
+
+    // Put the saved cards in the domain Collection before filtering them.
+    Collection collection = new Collection(1, "My collection");
+    for (Card card : dataManager.getAllCards())
     {
-      case "Name" -> cards = dataManager.getAllCards().stream().sorted(
-              Comparator.comparing(Card::getName, String.CASE_INSENSITIVE_ORDER))
-          .toList();
-      case "Number" -> cards = dataManager.getAllCards().stream().sorted(
-              Comparator.comparing(
-                  (Card card) -> parseCardNumber(card.getNumber()),
-                  Comparator.nullsLast(Comparator.naturalOrder())))
-          .toList();
-      case "Series" -> cards = dataManager.getAllCards().stream().sorted(
-              Comparator.comparing(Card::getSeries))
-          .toList();
-      case "Type" -> cards = dataManager.getAllCards().stream().sorted(
-              Comparator.comparing(Card::getType))
-          .toList();
-      case "Rarity" -> cards = dataManager.getAllCards().stream().sorted(
-              Comparator.comparingInt((Card card) -> rarityOrder(card.getRarity()))
-                  .thenComparing(Card::getName, String.CASE_INSENSITIVE_ORDER))
-          .toList();
+      collection.addCard(card);
     }
 
-    cardGrid.getChildren().clear();
+    // Always sort this filtered list. Sorting all saved cards would ignore the filters.
+    List<Card> cards = collection.filterCards(filter);
+    sortCards(cards);
 
+    cardGrid.getChildren().clear();
     for (Card card : cards)
     {
-      FXMLLoader loader = new FXMLLoader(
-          getClass().getResource("CardItem.fxml"));
+      FXMLLoader loader = new FXMLLoader(getClass().getResource("CardItem.fxml"));
       VBox cardBox = loader.load();
-
       CardItemController itemController = loader.getController();
       itemController.setCard(card);
       itemController.setOnSelect(this::selectCard);
-
       cardGrid.getChildren().add(cardBox);
+    }
+  }
+
+  private void sortCards(List<Card> cards)
+  {
+    switch (sortBox.getValue())
+    {
+      case "Name" -> cards.sort(Comparator.comparing(
+          Card::getName, String.CASE_INSENSITIVE_ORDER));
+      case "Number" -> cards.sort(Comparator.comparing(
+          card -> parseCardNumber(card.getNumber()),
+          Comparator.nullsLast(Comparator.naturalOrder())));
+      case "Series" -> cards.sort(Comparator.comparing(Card::getSeries));
+      case "Type" -> cards.sort(Comparator.comparing(Card::getType));
+      case "Rarity" -> cards.sort(Comparator.comparingInt(
+          card -> rarityOrder(card.getRarity())));
     }
   }
 
@@ -198,17 +202,54 @@ public class CollectionController
   {
     List<Card> cards = dataManager.getAllCards();
     int total = cards.size();
-    int unique = (int) cards.stream().map(Card::getName).distinct().count();
-    int duplicates = cards.size() - unique;
-    int series = (int) cards.stream().map(Card::getSeries).distinct().count();
+    int uniqueNames = 0;
+    int uniqueSeries = 0;
+
+    // These loops are deliberately simple so the statistics are easy to understand.
+    for (int i = 0; i < cards.size(); i++)
+    {
+      boolean nameWasSeen = false;
+      boolean seriesWasSeen = false;
+      for (int j = 0; j < i; j++)
+      {
+        if (cards.get(j).getName().equalsIgnoreCase(cards.get(i).getName()))
+        {
+          nameWasSeen = true;
+        }
+        if (cards.get(j).getSeries().equalsIgnoreCase(cards.get(i).getSeries()))
+        {
+          seriesWasSeen = true;
+        }
+      }
+      if (!nameWasSeen) uniqueNames++;
+      if (!seriesWasSeen) uniqueSeries++;
+    }
 
     totalCount.setText(String.valueOf(total));
-    duplicateCount.setText(String.valueOf(duplicates));
-    uniqueCount.setText(String.valueOf(unique));
-    seriesCount.setText(String.valueOf(series));
+    duplicateCount.setText(String.valueOf(total - uniqueNames));
+    uniqueCount.setText(String.valueOf(uniqueNames));
+    seriesCount.setText(String.valueOf(uniqueSeries));
   }
 
-  public void sortUpdate () {
+  @FXML
+  public void clearFilters()
+  {
+    nameFilter.clear();
+    seriesFilter.clear();
+    typeFilter.clear();
+    rarityFilter.clear();
+    filter.clearFilters();
+    refreshCards();
+  }
+
+  @FXML
+  public void sortUpdate()
+  {
+    refreshCards();
+  }
+
+  private void refreshCards()
+  {
     try
     {
       updateData();
