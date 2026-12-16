@@ -1,6 +1,7 @@
 package persistence;
 
 import domain.Card;
+import domain.Filter;
 
 import javax.xml.crypto.Data;
 import java.io.*;
@@ -94,5 +95,21 @@ public class FileDataManager implements DataManager
   @Override public List<Card> getAllCards()
   {
     return readData().getCards();
+  }
+
+  public void setFilter(Filter filter) {
+    DataContainer dataContainer = readData();
+    if (dataContainer != null) {
+      dataContainer.setFilter(filter);
+      saveData(dataContainer);
+    }
+  }
+
+  public Filter getFilter() {
+    DataContainer dataContainer = readData();
+    if (dataContainer != null) {
+      return dataContainer.filter;
+    }
+    return null;
   }
 }

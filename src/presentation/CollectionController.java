@@ -1,6 +1,7 @@
 package presentation;
 
 import domain.Card;
+import domain.Filter;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -30,6 +31,11 @@ public class CollectionController
   @FXML private Label detailSeries;
   @FXML private Label detailType;
   @FXML private Label detailRarity;
+
+  @FXML private TextField nameFilter;
+  @FXML private TextField rarityFilter;
+  @FXML private TextField seriesFilter;
+  @FXML private TextField typeFilter;
 
   @FXML
   private ComboBox<String> sortBox;
@@ -129,23 +135,32 @@ public class CollectionController
   public void updateCards() throws IOException
   {
     List<Card> cards = null;
+
+    cards = dataManager.getAllCards();
+
+    Filter filter = dataManager.getFilter();
+
+    for (Card card : cards) {
+      dataManager
+    }
+
     switch (sortBox.getValue())
     {
-      case "Name" -> cards = dataManager.getAllCards().stream().sorted(
+      case "Name" -> cards = cards.stream().sorted(
               Comparator.comparing(Card::getName, String.CASE_INSENSITIVE_ORDER))
           .toList();
-      case "Number" -> cards = dataManager.getAllCards().stream().sorted(
+      case "Number" -> cards = cards.stream().sorted(
               Comparator.comparing(
                   (Card card) -> parseCardNumber(card.getNumber()),
                   Comparator.nullsLast(Comparator.naturalOrder())))
           .toList();
-      case "Series" -> cards = dataManager.getAllCards().stream().sorted(
+      case "Series" -> cards = cards.stream().sorted(
               Comparator.comparing(Card::getSeries))
           .toList();
-      case "Type" -> cards = dataManager.getAllCards().stream().sorted(
+      case "Type" -> cards = cards.stream().sorted(
               Comparator.comparing(Card::getType))
           .toList();
-      case "Rarity" -> cards = dataManager.getAllCards().stream().sorted(
+      case "Rarity" -> cards = cards.stream().sorted(
               Comparator.comparingInt((Card card) -> rarityOrder(card.getRarity()))
                   .thenComparing(Card::getName, String.CASE_INSENSITIVE_ORDER))
           .toList();
@@ -217,5 +232,15 @@ public class CollectionController
     {
       throw new RuntimeException("Could not refresh the card list", e);
     }
+  }
+
+  public void updateFilter () {
+    Filter filter = new Filter();
+    filter.setName(nameFilter.getText());
+    filter.setRarity(rarityFilter.getText());
+    filter.setSeries(seriesFilter.getText());
+    filter.setType(typeFilter.getText());
+
+    dataManager.setFilter(filter);
   }
 }

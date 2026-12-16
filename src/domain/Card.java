@@ -21,11 +21,11 @@ public class Card implements Serializable
       "Mega Hyper Rare");
 
   private int cardId;
-  private String name;
-  private String number;
-  private String series;
-  private String type;
-  private String rarity;
+  private final String name;
+  private final String number;
+  private final String series;
+  private final String type;
+  private final String rarity;
 
   public Card(String name, String number, String series, String type, String rarity)
   {

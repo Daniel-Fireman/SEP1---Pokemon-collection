@@ -32,10 +32,10 @@
                         <padding>
                             <Insets bottom="12" left="15" right="15" top="12" />
                         </padding>
-                        <TextField fx:id="nameFilter" promptText="Navn" HBox.hgrow="ALWAYS" />
-                        <TextField fx:id="seriesFilter" promptText="Serie" HBox.hgrow="ALWAYS" />
-                        <TextField fx:id="typeFilter" promptText="Type" HBox.hgrow="ALWAYS" />
-                        <TextField fx:id="rarityFilter" promptText="Sjældenhed" HBox.hgrow="ALWAYS" />
+                        <TextField fx:id="nameFilter" onAction="#updateFilter" promptText="Navn" HBox.hgrow="ALWAYS" />
+                        <TextField fx:id="seriesFilter" onAction="#updateFilter" promptText="Serie" HBox.hgrow="ALWAYS" />
+                        <TextField fx:id="typeFilter" onAction="#updateFilter" promptText="Type" HBox.hgrow="ALWAYS" />
+                        <TextField fx:id="rarityFilter" onAction="#updateFilter" promptText="Sjældenhed" HBox.hgrow="ALWAYS" />
                     </HBox>
                     <HBox alignment="CENTER" style="-fx-border-color: #777; -fx-border-width: 3; -fx-border-radius: 6;">
                         <padding>
