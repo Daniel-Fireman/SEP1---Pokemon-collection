@@ -1,6 +1,9 @@
 package domain;
 
-public class Filter
+import java.io.Serializable;
+import java.util.Locale;
+
+public class Filter implements Serializable
 {
   private String name = "";
   private String type = "";
@@ -19,24 +22,24 @@ public class Filter
       return false;
     }
 
-    return matchesValue(name, card.getName())
+    return matchesName(name, card.getName())
+        && matchesName(series, card.getSeries())
         && matchesValue(type, card.getType())
-        && matchesValue(series, card.getSeries())
         && matchesValue(rarity, card.getRarity());
-  }
-
-  public void clearFilters()
-  {
-    name = "";
-    type = "";
-    series = "";
-    rarity = "";
   }
 
   private boolean matchesValue(String filterValue, String cardValue)
   {
     return filterValue.isEmpty()
         || (cardValue != null && cardValue.equalsIgnoreCase(filterValue));
+  }
+
+  private boolean matchesName(String filterValue, String cardValue)
+  {
+    return filterValue.isEmpty()
+        || (cardValue != null
+        && cardValue.toLowerCase(Locale.ROOT)
+        .contains(filterValue.toLowerCase(Locale.ROOT)));
   }
 
   private String normalize(String value)

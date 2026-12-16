@@ -3,12 +3,15 @@ package persistence;
 import domain.Card;
 import domain.Filter;
 
-import javax.xml.crypto.Data;
 import java.io.*;
 import java.util.List;
 
 public class FileDataManager implements DataManager
 {
+  public FileDataManager() {
+    saveData(new DataContainer());
+  }
+
   private void saveData(DataContainer data)
   {
     try (ObjectOutputStream outputStream = new ObjectOutputStream(

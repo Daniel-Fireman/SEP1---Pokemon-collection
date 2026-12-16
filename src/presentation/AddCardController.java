@@ -13,7 +13,7 @@ public class AddCardController {
   @FXML private TextField nameInputField;
   @FXML private TextField numberInputField;
   @FXML private TextField seriesInputField;
-  @FXML private TextField typeInputField;
+  @FXML private ComboBox<String> typeInputField;
   @FXML private ComboBox<String> rarityInputField;
 
   private Consumer<Card> onSave;
@@ -21,6 +21,7 @@ public class AddCardController {
   @FXML
   private void initialize() {
     rarityInputField.getItems().setAll(Card.RARITIES);
+    typeInputField.getItems().setAll(Card.TYPES);
   }
 
   public void setOnSave(Consumer<Card> onSave) {
@@ -51,7 +52,7 @@ public class AddCardController {
         nameInputField.getText().trim(),
         number,
         seriesInputField.getText().trim(),
-        typeInputField.getText().trim(),
+        typeInputField.getSelectionModel().getSelectedItem(),
         rarityInputField.getValue()
     );
     onSave.accept(card);

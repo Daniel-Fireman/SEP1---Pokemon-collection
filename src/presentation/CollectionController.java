@@ -34,12 +34,11 @@ public class CollectionController
   @FXML private Label detailRarity;
 
   @FXML private TextField nameFilter;
-  @FXML private TextField rarityFilter;
   @FXML private TextField seriesFilter;
-  @FXML private TextField typeFilter;
+  @FXML private ComboBox<String> typeFilter;
+  @FXML private ComboBox<String> rarityFilter;
 
-  @FXML
-  private ComboBox<String> sortBox;
+  @FXML private ComboBox<String> sortBox;
 
   @FXML private FlowPane cardGrid;
 
@@ -57,6 +56,9 @@ public class CollectionController
   {
     sortBox.getItems().setAll("Name", "Number", "Series", "Type", "Rarity");
     sortBox.setValue("Name");
+
+    typeFilter.getItems().setAll(" ", "Grass", "Fire", "Water", "Electric", "Normal", "Fighting", "Psychic", "Darkness", "Metal", "Fairy", "Dragon", "Colorless");
+    rarityFilter.getItems().setAll(" ", "Common", "Uncommon", "Rare", "Double Rare", "Ultra Rare", "Illustration Rare", "Special Illustration Rare", "Hyper Rare", "Shiny Rare", "Shiny Ultra Rare", "Mega Hyper Rare");
   }
 
   public void updateData() throws IOException
@@ -136,17 +138,27 @@ public class CollectionController
   public void updateCards() throws IOException
   {
     List<Card> cards = null;
+    List<Card> filteredCards = null;
 
     cards = dataManager.getAllCards();
 
-    Filter filter = dataManager.getFilter();
+    if (dataManager.getFilter() != null)
+    {
+      Filter filter = dataManager.getFilter();
 
-    List<Card> filteredCards = new ArrayList<>();
+      filteredCards = new ArrayList<>();
 
-    for (Card card : cards) {
-      if (filter.matches(card)) {
-        filteredCards.add(card);
+      for (Card card : cards)
+      {
+        if (filter.matches(card))
+        {
+          filteredCards.add(card);
+        }
       }
+    }
+    else {
+      filteredCards = cards;
+      updateFilter();
     }
 
     switch (sortBox.getValue())
@@ -173,7 +185,7 @@ public class CollectionController
 
     cardGrid.getChildren().clear();
 
-    for (Card card : cards)
+    for (Card card : filteredCards)
     {
       FXMLLoader loader = new FXMLLoader(
           getClass().getResource("CardItem.fxml"));
@@ -239,13 +251,35 @@ public class CollectionController
     }
   }
 
-  public void updateFilter () {
+  public void updateFilter () throws IOException
+  {
     Filter filter = new Filter();
-    filter.setName(nameFilter.getText());
-    filter.setRarity(rarityFilter.getText());
-    filter.setSeries(seriesFilter.getText());
-    filter.setType(typeFilter.getText());
+
+    if (nameFilter.getText().isEmpty()) {
+      filter.setName("");
+    } else {
+      filter.setName(nameFilter.getText());
+    }
+
+    if (rarityFilter.getSelectionModel().getSelectedItem() == null || rarityFilter.getSelectionModel().getSelectedItem().isEmpty()) {
+      filter.setRarity("");
+    } else {
+      filter.setRarity(rarityFilter.getSelectionModel().getSelectedItem());
+    }
+
+    if (seriesFilter.getText().isEmpty()) {
+      filter.setSeries("");
+    } else {
+      filter.setSeries(seriesFilter.getText());
+    }
+
+    if (typeFilter.getSelectionModel().getSelectedItem() == null || typeFilter.getSelectionModel().getSelectedItem().isEmpty()) {
+      filter.setType("");
+    } else {
+      filter.setType(typeFilter.getSelectionModel().getSelectedItem());
+    }
 
     dataManager.setFilter(filter);
+    updateData();
   }
 }

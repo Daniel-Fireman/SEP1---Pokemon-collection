@@ -7,6 +7,21 @@ public class Card implements Serializable
 {
   private static final long serialVersionUID = 1L;
 
+  public static final List<String> TYPES = List.of(
+      "Grass",
+      "Fire",
+      "Water",
+      "Electric",
+      "Normal",
+      "Fighting",
+      "Psychic",
+      "Darkness",
+      "Metal",
+      "Fairy",
+      "Dragon",
+      "Colorless"
+  );
+
   public static final List<String> RARITIES = List.of(
       "Common",
       "Uncommon",
