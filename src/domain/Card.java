@@ -5,8 +5,6 @@ import java.util.List;
 
 public class Card implements Serializable
 {
-  private static final long serialVersionUID = 1L;
-
   public static final List<String> TYPES = List.of(
       "Grass",
       "Fire",

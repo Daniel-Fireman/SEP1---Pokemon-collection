@@ -17,7 +17,7 @@ public class CardItemController
   @FXML private Label rarityLabel;
 
   private Card card;
-  private Consumer<Card> onSelect = selected -> {
+  private Consumer<Card> onSelect = _ -> {
   };
 
 
@@ -32,7 +32,7 @@ public class CardItemController
     rarityLabel.setText("Rarity: " + card.getRarity());
   }
 
-  @FXML private void selectCard(MouseEvent event)
+  @FXML private void selectCard()
   {
     onSelect.accept(card);
   }

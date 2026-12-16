@@ -121,7 +121,7 @@ public class CollectionController
     }
   }
 
-  public void onDeleteCard(ActionEvent actionEvent)
+  public void onDeleteCard()
   {
     dataManager.deleteCard(selectedCard.getCardId());
     try
@@ -131,14 +131,14 @@ public class CollectionController
     }
     catch (IOException e)
     {
-      e.printStackTrace();
+      IO.println("Could not refresh the card list after deletion: " + e.getMessage());
     }
   }
 
   public void updateCards() throws IOException
   {
-    List<Card> cards = null;
-    List<Card> filteredCards = null;
+    List<Card> cards;
+    List<Card> filteredCards;
 
     cards = dataManager.getAllCards();
 
