@@ -16,6 +16,7 @@ import javafx.stage.Stage;
 import persistence.DataManager;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
@@ -140,27 +141,31 @@ public class CollectionController
 
     Filter filter = dataManager.getFilter();
 
+    List<Card> filteredCards = new ArrayList<>();
+
     for (Card card : cards) {
-      dataManager
+      if (filter.matches(card)) {
+        filteredCards.add(card);
+      }
     }
 
     switch (sortBox.getValue())
     {
-      case "Name" -> cards = cards.stream().sorted(
+      case "Name" -> filteredCards = filteredCards.stream().sorted(
               Comparator.comparing(Card::getName, String.CASE_INSENSITIVE_ORDER))
           .toList();
-      case "Number" -> cards = cards.stream().sorted(
+      case "Number" -> filteredCards = filteredCards.stream().sorted(
               Comparator.comparing(
                   (Card card) -> parseCardNumber(card.getNumber()),
                   Comparator.nullsLast(Comparator.naturalOrder())))
           .toList();
-      case "Series" -> cards = cards.stream().sorted(
+      case "Series" -> filteredCards = filteredCards.stream().sorted(
               Comparator.comparing(Card::getSeries))
           .toList();
-      case "Type" -> cards = cards.stream().sorted(
+      case "Type" -> filteredCards = filteredCards.stream().sorted(
               Comparator.comparing(Card::getType))
           .toList();
-      case "Rarity" -> cards = cards.stream().sorted(
+      case "Rarity" -> filteredCards = filteredCards.stream().sorted(
               Comparator.comparingInt((Card card) -> rarityOrder(card.getRarity()))
                   .thenComparing(Card::getName, String.CASE_INSENSITIVE_ORDER))
           .toList();
