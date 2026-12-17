@@ -30,6 +30,15 @@ public class AddCardController {
 
   @FXML
   private void onConfirm() {
+    if (nameInputField.getText().trim().isEmpty()) {
+      Alert alert = new Alert(Alert.AlertType.ERROR);
+      alert.setTitle("Missing name");
+      alert.setHeaderText("Enter a name");
+      alert.setContentText("Please provide the name for the card.");
+      alert.showAndWait();
+      return;
+    }
+
     String number = numberInputField.getText().trim();
     if (!isValidCardNumber(number)) {
       Alert alert = new Alert(Alert.AlertType.ERROR);
@@ -39,6 +48,25 @@ public class AddCardController {
       alert.showAndWait();
       return;
     }
+
+    if (seriesInputField.getText().trim().isEmpty()) {
+      Alert alert = new Alert(Alert.AlertType.ERROR);
+      alert.setTitle("Missing series");
+      alert.setHeaderText("Enter a series");
+      alert.setContentText("Please provide the series for the card.");
+      alert.showAndWait();
+      return;
+    }
+
+    if (typeInputField.getValue() == null) {
+      Alert alert = new Alert(Alert.AlertType.ERROR);
+      alert.setTitle("Missing type");
+      alert.setHeaderText("Select a type");
+      alert.setContentText("Choose a type from the list.");
+      alert.showAndWait();
+      return;
+    }
+
     if (rarityInputField.getValue() == null) {
       Alert alert = new Alert(Alert.AlertType.ERROR);
       alert.setTitle("Missing rarity");

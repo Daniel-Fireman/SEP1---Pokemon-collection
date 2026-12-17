@@ -123,9 +123,15 @@ public class CollectionController
 
   public void onDeleteCard()
   {
-    dataManager.deleteCard(selectedCard.getCardId());
+
     try
     {
+      if (selectedCard == null)
+      {
+        return;
+      }
+
+      dataManager.deleteCard(selectedCard.getCardId());
       updateData();
       selectCard(null);
     }
