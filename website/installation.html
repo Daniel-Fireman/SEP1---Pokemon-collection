@@ -28,13 +28,21 @@
       <h1>Installation</h1>
       <p>Programmet er skrevet i Java og bruger JavaFX til brugerfladen.</p>
       <ol class="steps">
-        <li>Sørg for, at Java JDK installeret</li>
-        <li>Hent projektet fra <a href="projektet.html">GitHub</a>.</li>
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
+        <li>Hav JDK 21 eller nyere installeret</li>
+        <li>Hent projektet fra: <a href="projektet.html">GitHub</a>.</li>
+        <li>
+          På windows, kør kommandoen:
+          <pre>.\mvnw.cmd clean javafx:run</pre>
+        </li>
+        <li>
+          På macOS eller Linux, kør:
+          <pre>./mvnw clean javafx:run</pre>
+        </li>
       </ol>
+      <p>
+        Programmet gemmer kort i <code>data.bin</code> i projekt mappen, som
+        genereres automatisk.
+      </p>
       <p>
         Programmet er lavet til en almindelig computer og kræver ikke en kraftig
         maskine.
