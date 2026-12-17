@@ -9,7 +9,9 @@ import java.util.List;
 public class FileDataManager implements DataManager
 {
   public FileDataManager() {
-    saveData(new DataContainer());
+    if (readData() == null) {
+      saveData(new DataContainer());
+    }
   }
 
   private void saveData(DataContainer data)
